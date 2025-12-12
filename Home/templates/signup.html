@@ -1,0 +1,20 @@
+<form method="post">
+    {% csrf_token %}
+
+    {{form.as_p}}
+    <input type="submit" value="signup" name="signup">
+</form>
+<table border="solid">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+    </tr>
+    {% for data in udata %}
+    <tr>
+        <td>{{data.User_Name}}</td>
+        <td>{{data.Email}}</td>
+        <td>{{data.Password}}</td>
+    </tr>
+    {% endfor %}
+</table>
